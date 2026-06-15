@@ -1,0 +1,133 @@
+<div class="appointment-shell">
+  <section class="hero-card">
+    <div>
+      <p class="eyebrow">Hospital Operations</p>
+      <h2 class="page-title">Appointment Dashboard</h2>
+      <p class="page-subtitle">Monitor patient visits, symptoms, and contact details in one clean and professional workspace.</p>
+    </div>
+    <div class="hero-badges">
+      <span class="badge-chip badge-blue">Live Queue</span>
+      <span class="badge-chip badge-green">Today’s Schedule</span>
+      <span class="badge-chip badge-gold">Priority Care</span>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Total Appointments</span>
+      <strong class="stat-value">{{ appointments.length }}</strong>
+      <small class="stat-note">Scheduled visits today</small>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Patients Waiting</span>
+      <strong class="stat-value">{{ waitingPatientsCount }}</strong>
+      <small class="stat-note">In the reception queue</small>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Priority Cases</span>
+      <strong class="stat-value">{{ priorityPatientsCount }}</strong>
+      <small class="stat-note">Need urgent attention</small>
+    </article>
+  </section>
+
+  <section class="table-card">
+    <div class="table-header">
+      <div>
+        <h3 class="table-title">Patient Appointment List</h3>
+        <p class="table-subtitle">A quick overview of all appointments for the day.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-add" data-bs-toggle="modal" data-bs-target="#exampleModal">+ New Appointment</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Patient Name</th>
+            <th scope="col">Age</th>
+            <th scope="col">Symptoms</th>
+            <th scope="col">Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let appointment of appointments; let i = index">
+            <th scope="row">{{ i + 1 }}</th>
+            <td>
+              <strong>{{ appointment.name }}</strong>
+            </td>
+            <td>{{ appointment.age }}</td>
+            <td>{{ appointment.symptoms }}</td>
+            <td>{{ appointment.number }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+
+
+<!-- Modal New Appointment-->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="exampleModalLabel">New Appointment</h5>
+                    <p class="modal-subtext mb-0 text-light">Schedule a patient visit for the hospital reception desk.</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="row g-3" [formGroup]="appointmentForm">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="John Doe" formControlName="name">
+                        <div class="text-danger" *ngIf="appointmentForm.get('name')?.touched && appointmentForm.get('name')?.invalid">
+                            <div *ngIf="appointmentForm.get('name')?.hasError('required')">
+                                The name field is mandatory
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" placeholder="Age" formControlName="age">
+                        <div class="text-danger" *ngIf="appointmentForm.get('age')?.touched && appointmentForm.get('age')?.invalid">
+                            <div *ngIf="appointmentForm.get('age')?.hasError('required')">
+                                The age field is mandatory
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="symptoms" class="form-label">Symptoms</label>
+                        <input type="text" class="form-control" id="symptoms" placeholder="Describe the symptoms"
+                            formControlName="symptoms">
+                        <div class="text-danger"
+                            *ngIf="appointmentForm.get('symptoms')?.touched && appointmentForm.get('symptoms')?.invalid">
+                            <div *ngIf="appointmentForm.get('symptoms')?.hasError('required')">
+                                The symptoms field is mandatory
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="mobileNumber" class="form-label">Mobile Number</label>
+                        <input type="text" class="form-control" id="mobileNumber" placeholder="Enter mobile number"
+                            formControlName="number">
+                        <div class="text-danger"
+                            *ngIf="appointmentForm.get('number')?.touched && appointmentForm.get('number')?.invalid">
+                            <div *ngIf="appointmentForm.get('number')?.hasError('required')">
+                                The mobile number field is mandatory
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="onSubmit()">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
