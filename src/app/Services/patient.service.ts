@@ -17,6 +17,10 @@ export class PatientService {
     return this.http.get<ApiResponse<Patient[]>>(`${this.baseUrl}/allpatients`);
   }
 
+  getPatientById(id: number): Observable<ApiResponse<Patient>> {
+    return this.http.get<ApiResponse<Patient>>(`${this.baseUrl}/patient/${id}`);
+  }
+
   addPatient(patient: Patient): Observable<ApiResponse<Patient>> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post<ApiResponse<Patient>>(`${this.baseUrl}/addpatient`, patient, { headers });

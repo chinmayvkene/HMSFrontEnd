@@ -1,0 +1,146 @@
+<div class="medicine-shell">
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-title-row">
+        <span class="section-label">Medicine Inventory Management</span>
+        <span class="live-status">Live Stock</span>
+      </div>
+      <h1>Real-time pharmacy stock management system</h1>
+      <p>Monitor medicine inventory, track stock levels, and manage pharmaceutical resources across all hospital departments.</p>
+      <div class="status-row">
+        <span class="status-pill status-pill-success">Active Medicines: 156</span>
+        <span class="status-pill status-pill-warning">Low Stock: 12</span>
+        <span class="status-pill status-pill-info">Total Inventory: 5,240</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn hero-btn hero-btn-primary" data-bs-toggle="modal" data-bs-target="#addMedicineModal">Add New Medicine</button>
+        <!-- <button class="btn hero-btn hero-btn-secondary">View Reports</button> -->
+      </div>
+      <div class="hero-metrics">
+        <article>
+          <strong>{{ totalMedicinesCount }}</strong>
+          <span>Total Medicines</span>
+        </article>
+        <article>
+          <strong>{{ totalStock | number }}</strong>
+          <span>Units in Stock</span>
+        </article>
+        <article>
+          <strong>28</strong>
+          <span>Expiring Soon</span>
+        </article>
+      </div>
+    </div>
+
+    <div class="hero-widgets">
+      <div class="widget-card widget-glow">
+        <div class="widget-title">Stock Status</div>
+        <div class="widget-value">Optimal</div>
+        <div class="widget-note">All departments stocked</div>
+      </div>
+      <div class="widget-card">
+        <div class="widget-title">Last Updated</div>
+        <div class="widget-value">Now</div>
+        <div class="widget-note">Real-time sync active</div>
+      </div>
+      <div class="widget-card">
+        <div class="widget-title">Critical Items</div>
+        <div class="widget-value">3</div>
+        <div class="widget-note">Immediate reorder needed</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="medicine-container">
+    <div class="table-wrapper">
+      <table class="medicine-table">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Drug Name</th>
+            <th scope="col">Stock Level</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let medicine of medicines; let i = index" class="table-row-item">
+            <td class="cell-id">{{ i + 1 }}</td>
+            <td class="cell-name">{{ medicine.drugName }}</td>
+            <td class="cell-stock">
+              <span class="stock-badge" [ngClass]="getStockClass(medicine.stock)">{{ medicine.stock }} units</span>
+            </td>
+            <td class="cell-actions">
+              <button type="button" class="action-btn action-btn-edit" (click)="editMedicine(medicine)" data-bs-toggle="modal" data-bs-target="#updateMedicineModal" title="Edit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                  <path d="M12.146.292a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V12h2.293l6.5-6.5z"/>
+                </svg>
+              </button>
+              <button type="button" class="action-btn action-btn-delete" (click)="deleteMedicine(medicine.id)" title="Delete">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                  <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                  <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 1a.5.5 0 0 0-.5.5v1h13V1.5a.5.5 0 0 0-.5-.5h-3V1a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 0-.5.5v.5H2.5z"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Add Medicine -->
+  <div class="modal fade" id="addMedicineModal" tabindex="-1" aria-labelledby="addMedicineLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addMedicineLabel">Add New Medicine</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="medicineForm">
+            <div class="mb-3">
+              <label for="drugName" class="form-label">Drug Name</label>
+              <input type="text" class="form-control" id="drugName" formControlName="drugName" placeholder="Enter medicine name">
+            </div>
+            <div class="mb-3">
+              <label for="stock" class="form-label">Stock Quantity</label>
+              <input type="number" class="form-control" id="stock" formControlName="stock" placeholder="Enter stock quantity">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="onSubmit()">Add Medicine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Update Medicine -->
+  <div class="modal fade" id="updateMedicineModal" tabindex="-1" aria-labelledby="updateMedicineLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="updateMedicineLabel">Update Medicine</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="medicineForm">
+            <div class="mb-3">
+              <label for="editDrugName" class="form-label">Drug Name</label>
+              <input type="text" class="form-control" id="editDrugName" formControlName="drugName" placeholder="Enter medicine name">
+            </div>
+            <div class="mb-3">
+              <label for="editStock" class="form-label">Stock Quantity</label>
+              <input type="number" class="form-control" id="editStock" formControlName="stock" placeholder="Enter stock quantity">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="onUpdateSubmit()">Update Medicine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

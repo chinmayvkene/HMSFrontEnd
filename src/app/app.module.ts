@@ -7,12 +7,16 @@ import { AppComponent } from './app.component';
 import { PatientdashComponent } from './patientdash/patientdash.component';
 import { AppointmentdashComponent } from './appointmentdash/appointmentdash.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { HomedashComponent } from './homedash/homedash.component';
+import { MedicinedashComponent } from './medicinedash/medicinedash.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     PatientdashComponent,
     AppointmentdashComponent,
+    HomedashComponent,
+    MedicinedashComponent,
   ],
   imports: [
     BrowserModule,

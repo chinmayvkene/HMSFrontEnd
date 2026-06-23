@@ -14,7 +14,11 @@ export class MedicineService {
   baseUrl = "http://localhost:8080";
   
   getMedicines(): Observable<ApiResponse<Medicine[]>> {
-    return this.http.get<ApiResponse<Medicine[]>>(`${this.baseUrl}/addmedicines`);
+    return this.http.get<ApiResponse<Medicine[]>>(`${this.baseUrl}/allmedicines`);
+  }
+
+  getMedicineById(id: number): Observable<ApiResponse<Medicine>> {
+    return this.http.get<ApiResponse<Medicine>>(`${this.baseUrl}/medicine/${id}`);
   }
 
 

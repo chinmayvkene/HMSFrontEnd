@@ -98,4 +98,20 @@ export class AppointmentdashComponent implements OnInit {
       this.closeForm(); // Hide form after successful submission
     }
   }
+
+
+  deleteAppointment(id: number): void {
+    if (confirm('Are you sure you want to delete this appointment?')) {
+      this.appointmentService.deleteAppointment(id).subscribe(
+        () => {
+          //console.log('Appointment deleted successfully:', response);
+          this.getAllAppointments(); 
+        },
+        (error) => {
+          console.error('Error deleting appointment:', error);
+        }
+      );
+    }
+  }
 }
+
